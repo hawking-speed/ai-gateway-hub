@@ -1,0 +1,62 @@
+# AI Gateway Hub — Docker Compose (ai-pool + ai-panel)
+#
+# Before starting:
+#   mkdir -p deploy/docker/configs deploy/docker/data/pool deploy/docker/data/panel
+#   cp cmd/ai-pool/config.example.yaml deploy/docker/configs/ai-pool.yaml
+#   cp cmd/ai-panel/config.example.yaml deploy/docker/configs/ai-panel.yaml
+#   chmod 600 deploy/docker/configs/*.yaml
+#
+# Start from repo root:
+#   docker compose -f deploy/docker/docker-compose.yml up -d --build
+
+services:
+  ai-pool:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.pool
+    image: ai-gateway-hub/ai-pool:latest
+    container_name: ai-pool
+    restart: unless-stopped
+    ports:
+      - "2049:2049"
+    environment:
+      - POOL_CONFIG=/app/config.yaml
+      - TZ=UTC
+    volumes:
+      - ./configs/ai-pool.yaml:/app/config.yaml:ro
+      - ./data/pool:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2049/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  ai-panel:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.panel
+    image: ai-gateway-hub/ai-panel:latest
+    container_name: ai-panel
+    restart: unless-stopped
+    depends_on:
+      ai-pool:
+        condition: service_healthy
+    ports:
+      - "2080:2080"
+    environment:
+      - PANEL_CONFIG=/app/config.yaml
+      - TZ=UTC
+    volumes:
+      - ./configs/ai-panel.yaml:/app/config.yaml:ro
+      - ./data/panel:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2080/auth/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

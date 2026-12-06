@@ -1,0 +1,29 @@
+# syntax=docker/dockerfile:1
+
+FROM golang:alpine AS builder
+
+ENV GOTOOLCHAIN=auto
+WORKDIR /src/cmd/ai-panel
+
+COPY cmd/ai-panel/go.mod cmd/ai-panel/go.sum ./
+RUN go mod download
+
+COPY cmd/ai-panel/ ./
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/ai-panel .
+
+FROM alpine:3.21
+
+RUN apk add --no-cache ca-certificates tzdata wget \
+    && adduser -D -H -u 10001 appuser
+
+WORKDIR /app
+COPY --from=builder /out/ai-panel /usr/local/bin/ai-panel
+
+RUN mkdir -p /app/data && chown -R appuser:appuser /app
+
+USER appuser
+EXPOSE 2080
+
+ENV PANEL_CONFIG=/app/config.yaml
+
+ENTRYPOINT ["/usr/local/bin/ai-panel"]

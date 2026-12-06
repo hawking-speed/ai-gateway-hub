@@ -1,0 +1,29 @@
+listen: "0.0.0.0:2080"
+rp_id: "panel.example.com"
+rp_origins:
+  - "https://panel.example.com"
+data_dir: "data"
+tz: "UTC"
+
+admin_user: "admin"
+admin_pass: "CHANGE_ME_ADMIN_PASS"
+
+# Must match ai-pool & smart-ai-router internal_secret
+internal_secret: "CHANGE_ME_INTERNAL_SECRET"
+
+# Default master key for local ping tests (optional)
+proxy_api_key: "CHANGE_ME_UPSTREAM_API_KEY"
+
+aistudio_url: "http://127.0.0.1:2048"
+agy_url: "http://127.0.0.1:8017"
+gpt_url: "http://127.0.0.1:8317"
+gpt_mgmt_secret: "CHANGE_ME_GPT_MGMT_SECRET"
+gpt_current_version: "v8.1.17"
+pool_url: "http://127.0.0.1:2049"
+
+# Display URLs shown in the Quick-Copy card
+public_urls:
+  pool: "https://api.example.com/v1"
+  aistudio: "https://aistudio.example.com/v1"
+  agy: "https://agy.example.com/v1"
+  gpt: "https://gpt.example.com/v1"

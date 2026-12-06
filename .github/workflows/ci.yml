@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module: [ai-pool, ai-panel, smart-ai-router]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cmd/${{ matrix.module }}/go.mod
+          cache-dependency-path: cmd/${{ matrix.module }}/go.sum
+      - name: Vet
+        run: cd cmd/${{ matrix.module }} && go vet ./...
+      - name: Test
+        run: cd cmd/${{ matrix.module }} && go test ./...
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cmd/ai-panel/go.mod
+      - name: Cross-platform build
+        run: make build-all
+
+  secret-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep for leaked secrets / personal data
+        run: |
+          if grep -rInE --exclude-dir=.git --exclude-dir=.github \
+            -e 'AIza[0-9A-Za-z_-]{30,}' \
+            -e 'sk-[A-Za-z0-9]{32,}' \
+            -e 'ghp_[A-Za-z0-9]{30,}' \
+            -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' .; then
+            echo "Potential secret or personal data found"; exit 1
+          fi
+          for f in config.yaml .initial_password passkeys.json sessions.json; do
+            if git ls-files | grep -E "(^|/)$f$"; then echo "tracked $f"; exit 1; fi
+          done
+          if git ls-files | grep -E '(^|/)configs/.*\.ya?ml$' | grep -vE '\.example\.ya?ml$'; then echo "tracked runtime config"; exit 1; fi
+          if git ls-files | grep -E '(^|/)deploy/docker/configs/'; then echo "tracked docker config"; exit 1; fi
+          if git ls-files | grep -E '(^|/)\.env(\.|$)'; then echo "tracked env file"; exit 1; fi
+          if git ls-files | grep -E '\.(db|exe)$'; then echo "tracked binary/db"; exit 1; fi

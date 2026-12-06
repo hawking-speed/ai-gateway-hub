@@ -1,0 +1,37 @@
+# Dedicated internal secret matching ai-panel & ai-pool (for local /_dashboard seamless proxy)
+internal_secret: "CHANGE_ME_INTERNAL_SECRET"
+
+panel:
+  lan_target: "http://192.168.1.100:2080"
+  wan_target: "https://panel.example.com"
+  probe_path: "/auth/status"
+  probe_token: "has_passkey"
+
+routes:
+  - name: "AIStudio2API"
+    listen_addr: "127.0.0.1:2048"
+    lan_target: "http://192.168.1.100:2048"
+    wan_target: "https://aistudio.example.com"
+    probe_path: "/"
+    probe_token: "<!doctype html>"
+
+  - name: "Antigravity2API"
+    listen_addr: "127.0.0.1:8017"
+    lan_target: "http://192.168.1.100:8017"
+    wan_target: "https://agy.example.com"
+    probe_path: "/"
+    probe_token: "Antigravity2API"
+
+  - name: "GPTProxy"
+    listen_addr: "127.0.0.1:8317"
+    lan_target: "http://192.168.1.100:8317"
+    wan_target: "https://gpt.example.com"
+    probe_path: "/"
+    probe_token: "CLI Proxy API Server"
+
+  - name: "UnifiedPool"
+    listen_addr: "127.0.0.1:2049"
+    lan_target: "http://192.168.1.100:2049"
+    wan_target: "https://api.example.com"
+    probe_path: "/healthz"
+    probe_token: "ai-pool"

@@ -1,0 +1,39 @@
+listen: "0.0.0.0:2049"
+data_dir: "data"
+
+# Dedicated internal secret (NEVER share with API clients)
+internal_secret: "CHANGE_ME_INTERNAL_SECRET"
+
+# Shared key used when ai-pool calls local upstream adapters
+upstream_api_key: "CHANGE_ME_UPSTREAM_API_KEY"
+
+aistudio_url: "http://127.0.0.1:2048"
+agy_url: "http://127.0.0.1:8017"
+gpt_url: "http://127.0.0.1:8317"
+
+# Optional admin credentials for dynamic ready-account capacity discovery
+admin_user: "admin"
+admin_pass: "CHANGE_ME_ADMIN_PASS"
+
+# Seed virtual keys (only inserted if virtual_keys table is empty)
+seed_keys:
+  - id: "master"
+    name: "Master Key"
+    key: "sk-change-me-master"
+    allowed_models: "*"
+    rpm_limit: 0
+    daily_req_limit: 0
+    daily_token_limit: 0
+    note: "Primary key"
+
+# Optional pluggable OpenAI-compatible fallback upstreams (spillover on 429/5xx)
+fallbacks: []
+  # - id: "openrouter-backup"
+  #   name: "OpenRouter"
+  #   base_url: "https://openrouter.ai/api"
+  #   api_key: "sk-or-..."
+  #   model_prefixes: "*"
+  #   model_map:
+  #     gemini-4-hydrogen: "google/gemini-2.5-pro"
+  #   enabled: false
+  #   priority: 10

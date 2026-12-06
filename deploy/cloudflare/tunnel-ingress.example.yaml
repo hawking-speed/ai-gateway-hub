@@ -1,0 +1,53 @@
+# Cloudflare Tunnel (cloudflared) Defense-in-Depth Ingress Example
+#
+# Security Model:
+#   1. Public API hostnames only allow inference endpoints (^/v1(beta)?(/|$))
+#      and optional health checks (healthz). All upstream admin UIs, login pages,
+#      and management endpoints fall through to `http_status:404`.
+#   2. The ops console (panel.example.com) is exposed only through ai-panel,
+#      which enforces Passkey (WebAuthn) authentication and strict Origin checks.
+#   3. Replace YOUR_TUNNEL_ID and example.com with your own tunnel UUID and domain.
+
+tunnel: YOUR_TUNNEL_ID
+credentials-file: /etc/cloudflared/YOUR_TUNNEL_ID.json
+
+ingress:
+  # ---------------------------------------------------------------------------
+  # 1. Unified Multi-Provider Pool (ai-pool :2049)
+  #    Exposes /v1/*, /v1beta/*, and /healthz only.
+  # ---------------------------------------------------------------------------
+  - hostname: api.example.com
+    path: ^/(v1(beta)?(/|$)|healthz$)
+    service: http://127.0.0.1:2049
+    originRequest:
+      noTLSVerify: false
+
+  # ---------------------------------------------------------------------------
+  # 2. Passkey-Protected Ops Console (ai-panel :2080)
+  #    Full path access; protected by WebAuthn Passkey + session cookies.
+  # ---------------------------------------------------------------------------
+  - hostname: panel.example.com
+    service: http://127.0.0.1:2080
+    originRequest:
+      noTLSVerify: false
+
+  # ---------------------------------------------------------------------------
+  # 3. Direct Upstream Adapter Endpoints (Defense-in-Depth Path Lockdown)
+  #    Only /v1/* and /v1beta/* are reachable; built-in admin dashboards return 404.
+  # ---------------------------------------------------------------------------
+  - hostname: aistudio.example.com
+    path: ^/v1(beta)?(/|$)
+    service: http://127.0.0.1:2048
+
+  - hostname: agy.example.com
+    path: ^/v1(beta)?(/|$)
+    service: http://127.0.0.1:8017
+
+  - hostname: gpt.example.com
+    path: ^/v1(beta)?(/|$)
+    service: http://127.0.0.1:8317
+
+  # ---------------------------------------------------------------------------
+  # 4. Catch-All Deny (Everything else returns HTTP 404)
+  # ---------------------------------------------------------------------------
+  - service: http_status:404
