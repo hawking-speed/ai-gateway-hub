@@ -1,14 +1,55 @@
-# AI Gateway Hub
+<div align="center">
 
-> A lightweight, pure-Go, zero-CGO self-hosted **Multi-Provider AI Gateway (`ai-pool`)**, **Cross-Network LAN/WAN Smart Router (`smart-ai-router`)**, and **Passkey Observability & Ops Console (`ai-panel`)**.
+<img src="./docs/assets/hero-banner.png" alt="AI Gateway Hub Banner" width="100%" />
 
-**English** | [简体中文](./README.md) | [Architecture Deep Dive](./docs/ARCHITECTURE.md) | [Deployment Guide](./docs/DEPLOYMENT.md) | [Security Model](./SECURITY.md)
+<h1>✦ AI Gateway Hub ✦</h1>
 
-![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white)
-![CGO](https://img.shields.io/badge/CGO-Disabled%20(Pure%20Go)-success)
-![SQLite](https://img.shields.io/badge/Storage-Embedded%20SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
-![Auth](https://img.shields.io/badge/Auth-WebAuthn%20Passkey-blueviolet)
-![License](https://img.shields.io/badge/License-MIT-green)
+<p>
+  <strong>Lightweight, pure-Go, zero-CGO self-hosted Multi-Provider AI Gateway · Cross-Network LAN/WAN Smart Router · Passkey Observability Console</strong>
+</p>
+
+<p>
+  <a href="https://github.com/hawking-speed/ai-gateway-hub/actions/workflows/ci.yml"><img src="https://github.com/hawking-speed/ai-gateway-hub/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Go-1.26%2B-4f7fd9?style=flat&logo=go&logoColor=white" alt="Go 1.26+" />
+  <img src="https://img.shields.io/badge/CGO-Disabled%20(Pure%20Go)-5aa987?style=flat" alt="Pure Go" />
+  <img src="https://img.shields.io/badge/Storage-Embedded%20SQLite%20WAL-d4825a?style=flat&logo=sqlite&logoColor=white" alt="SQLite WAL" />
+  <img src="https://img.shields.io/badge/Auth-WebAuthn%20Passkey-7c6fd6?style=flat" alt="Passkey" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-5aa987?style=flat" alt="MIT" /></a>
+</p>
+
+<p>
+  <a href="./README.md">简体中文</a> &nbsp;·&nbsp;
+  <strong>English</strong> &nbsp;·&nbsp;
+  <a href="./docs/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp;
+  <a href="./docs/DEPLOYMENT.md">Deployment</a> &nbsp;·&nbsp;
+  <a href="./SECURITY.md">Security</a>
+</p>
+
+</div>
+
+---
+
+## Core Components
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="./docs/assets/icon-pool.png" alt="ai-pool" width="140" /><br />
+      <strong><code>ai-pool</code></strong><br />
+      <sub>Multi-Channel Gateway · 429 Spillover · SQLite</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./docs/assets/icon-router.png" alt="smart-ai-router" width="140" /><br />
+      <strong><code>smart-ai-router</code></strong><br />
+      <sub>Zero-Config LAN Direct & WAN Failover</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./docs/assets/icon-panel.png" alt="ai-panel" width="140" /><br />
+      <strong><code>ai-panel</code></strong><br />
+      <sub>Passkey Console · Visual Ops · Alert Push</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -115,7 +156,7 @@ Any client supporting custom OpenAI or Gemini base URLs works out of the box:
 ### 1. Build from Source (Go 1.26+)
 
 ```bash
-git clone https://github.com/example/ai-gateway-hub.git
+git clone https://github.com/hawking-speed/ai-gateway-hub.git
 cd ai-gateway-hub
 
 # Build native binaries into ./bin/
